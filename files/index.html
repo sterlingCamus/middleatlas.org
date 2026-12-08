@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Middle Atlas Outdoor Association</title>
+<meta name="description" content="Building and caring for a long-distance hiking trail network. Hike, volunteer, or support our work.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%23F5A31A'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================
+   1. THEME — change colours and fonts here
+   ========================================================== */
+:root {
+  --navy:   #12263F;   /* dark outline colour from the logo (header, hero, footer) */
+  --blue:   #2B6FC4;   /* logo sky blue (stats band, photo placeholders) */
+  --green:  #2E7A34;   /* logo hills (links, dates, hero hill) */
+  --orange: #F5A31A;   /* logo sun (buttons, highlights) */
+  --paper:  #F6F7F2;   /* page background */
+  --ink:    #17212B;   /* body text */
+  --mist:   #DCE8F2;   /* light blue for borders and soft panels */
+
+  --font-head: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Source Serif 4", Georgia, serif;
+  --max: 1120px;       /* content width */
+}
+
+/* ==========================================================
+   2. BASE STYLES (usually no need to edit)
+   ========================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { margin: 0; background: var(--paper); color: var(--ink);
+  font: 1.125rem/1.65 var(--font-body); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.1; margin: 0 0 .6em; letter-spacing: -.01em; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); }
+h3 { font-size: 1.4rem; }
+p { margin: 0 0 1em; max-width: 62ch; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.wrap { width: min(var(--max), 100% - 2.5rem); margin-inline: auto; }
+section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+
+.btn { display: inline-block; padding: .8em 1.5em; background: var(--orange); color: var(--navy);
+  font: 700 1rem var(--font-head); text-decoration: none; border: 0; border-radius: 4px; cursor: pointer; }
+.btn:hover { background: #FFB93D; }
+.btn.ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.6); }
+.btn.ghost:hover { background: rgba(255,255,255,.12); }
+
+/* ---------- Header / navigation ---------- */
+header { position: sticky; top: 0; z-index: 10; background: var(--navy); color: #fff; }
+header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 4rem; gap: 1rem; }
+.logo { display: flex; align-items: center; gap: .7rem; font: 700 1.15rem var(--font-head); text-decoration: none; }
+.logo svg { flex: none; } /* simple mark inspired by the logo; replace the <svg> with <img src="images/logo.png" height="40" alt=""> when you have a clean logo file */
+nav ul { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; align-items: center; }
+nav a { text-decoration: none; font: 500 1rem var(--font-head); }
+nav a:hover { color: var(--orange); }
+nav .btn { padding: .45em 1.1em; color: var(--navy); }
+nav .btn:hover { color: var(--navy); }
+.menu-toggle { display: none; background: none; border: 2px solid rgba(255,255,255,.5); color: #fff;
+  padding: .35em .8em; border-radius: 4px; font: 500 1rem var(--font-head); cursor: pointer; }
+@media (max-width: 860px) {
+  .menu-toggle { display: block; }
+  nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--navy); padding: 1rem 1.25rem 1.5rem; }
+  nav.open { display: block; }
+  nav ul { flex-direction: column; align-items: flex-start; gap: 1rem; }
+}
+
+/* ---------- Hero ---------- */
+.hero { position: relative; background: linear-gradient(160deg, var(--navy) 55%, #1B4F8F); color: #fff; overflow: hidden; padding: clamp(4rem, 12vw, 9rem) 0; }
+/* Hero photo: images/hero.jpg. Change "center 55%" to move the crop up or down;
+   change the .7 / .1 numbers to make the dark fade stronger or weaker. */
+.hero::before { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(18,38,63,.7), rgba(18,38,63,.1) 75%), url(images/hero.jpg) center 55%/cover; }
+.hero svg:not(.hill) { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .16; }
+.hero .wrap { position: relative; }
+.hero .hill { position: absolute; left: 0; bottom: -1px; width: 100%; height: clamp(40px, 7vw, 90px); opacity: 1; fill: var(--green); }
+.hero h1 { font-size: clamp(2.6rem, 7.5vw, 5.5rem); max-width: 14ch; margin-bottom: .35em; }
+.hero p { font-size: 1.3rem; max-width: 46ch; color: #e3ebe0; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
+
+/* ---------- Stats ---------- */
+.stats { background: var(--blue); color: #fff; padding: 2.5rem 0; }
+.stats ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.stats strong { display: block; font: 700 clamp(2.2rem, 5vw, 3.2rem)/1 var(--font-head); color: var(--orange); }
+.stats span { font-size: 1rem; line-height: 1.35; display: block; margin-top: .4rem; }
+
+/* ---------- Intro + map ---------- */
+.split { display: grid; gap: 3rem; grid-template-columns: 1fr 1fr; align-items: center; }
+@media (max-width: 800px) { .split { grid-template-columns: 1fr; } }
+.photo { background: linear-gradient(135deg, var(--blue), var(--navy)); background-image: var(--img), linear-gradient(135deg, var(--blue), var(--navy));
+  background-size: cover; background-position: center; border-radius: 6px; aspect-ratio: 4/3; }
+.photo.tall { aspect-ratio: 4/3; }
+
+/* ---------- Join us cards ---------- */
+.join { background: #fff; }
+.cards { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 2.5rem; }
+.card { display: flex; flex-direction: column; }
+.card .photo { aspect-ratio: 3/2; margin-bottom: 1.1rem; }
+.card p { flex: 1; font-size: 1.02rem; }
+.card .link { font: 700 1rem var(--font-head); color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* ---------- Newsletter ---------- */
+.signup { background: var(--mist); }
+.signup form { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.2rem; max-width: 34rem; }
+.signup input { flex: 1 1 14rem; padding: .8em 1em; font: 1rem var(--font-body); border: 2px solid var(--blue); border-radius: 4px; background: #fff; }
+
+/* ---------- Posts ---------- */
+.posts { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 2.5rem; }
+.post time { font: 500 .95rem var(--font-head); color: var(--green); }
+.post h3 { margin: .3rem 0 .5rem; }
+.post h3 a { text-decoration: none; }
+.post h3 a:hover { text-decoration: underline; }
+.post .photo { margin-bottom: 1rem; }
+
+/* ---------- Footer ---------- */
+footer { background: var(--navy); color: #d3ddd0; padding: 3.5rem 0 2rem; font-size: 1rem; }
+footer .cols { display: grid; gap: 2rem; grid-template-columns: 2fr 1fr 1fr; }
+@media (max-width: 800px) { footer .cols { grid-template-columns: 1fr; } }
+footer h3 { color: #fff; font-size: 1.1rem; }
+footer ul { list-style: none; margin: 0; padding: 0; }
+footer li { margin-bottom: .4rem; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--orange); text-decoration: underline; }
+footer small { display: block; margin-top: 2.5rem; opacity: .7; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+
+<body>
+
+<!-- ==========================================================
+     3. HEADER — edit the name and menu links
+     ========================================================== -->
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><svg width="46" height="36" viewBox="0 0 46 36" aria-hidden="true"><path d="M1 32 13 6l7 11 7-14 18 29Z" fill="#2B6FC4" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.5 12.5 13 6l3.2 5c-1.2-1-2.8-1.3-3.6.2-1.1-1.2-2.1-1.3-3.1 1.3ZM24 8l3-5 3 5c-1.5-1-3-1-3 .5-.2-1.700-2-1.700-3-.5Z" fill="#fff"/><circle cx="35" cy="12" r="5" fill="#F5A31A"/><path d="M0 34c10-8 22 2 46-6v8H0Z" fill="#2E7A34"/></svg> Middle Atlas Outdoor Association</a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#join">Hike</a></li>
+        <li><a href="#join">Volunteer</a></li>
+        <li><a href="#news">Blog</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="btn" href="https://example.org/donate">Donate</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ==========================================================
+     4. HERO — headline, short description, two buttons
+        Background photo: images/hero.jpg
+     ========================================================== -->
+<section class="hero">
+  <!-- Decorative contour lines. Delete this <svg> if you don't want them. -->
+  <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true">
+    <path d="M-50 480C150 420 260 520 450 450S700 300 900 360 1150 300 1300 340"/>
+    <path d="M-50 430C150 370 260 470 450 400S700 250 900 310 1150 250 1300 290"/>
+    <path d="M-50 380C150 320 260 420 450 350S700 200 900 260 1150 200 1300 240"/>
+    <path d="M-50 330C150 270 260 370 450 300S700 150 900 210 1150 150 1300 190"/>
+    <path d="M-50 280C150 220 260 320 450 250S700 100 900 160 1150 100 1300 140"/>
+    <path d="M-50 230C150 170 260 270 450 200S700 50 900 110 1150 50 1300 90"/>
+    <path d="M-50 530C150 470 260 570 450 500S700 350 900 410 1150 350 1300 390"/>
+  </svg>
+  <!-- Green hill along the bottom of the hero (from the logo). Delete if not wanted. -->
+  <svg class="hill" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true" style="stroke:none"><path d="M0 60C200 10 380 10 600 50S1000 90 1200 30V90H0Z"/></svg>
+  <div class="wrap">
+    <h1>Walk it. Build it. Look after it.</h1>
+    <p>We are a volunteer-led association creating and maintaining a 400&nbsp;km hiking trail through our mountains, valleys and villages. Everyone is welcome on the path.</p>
+    <div class="actions">
+      <a class="btn" href="#join">Plan your hike</a>
+      <a class="btn ghost" href="#join">Volunteer with us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     5. NUMBERS — change values and labels, add or remove <li>
+     ========================================================== -->
+<div class="stats">
+  <div class="wrap">
+    <ul>
+      <li><strong>240</strong><span>km of trail open to hike</span></li>
+      <li><strong>400</strong><span>km planned when complete</span></li>
+      <li><strong>12,000</strong><span>volunteer hours given</span></li>
+      <li><strong>35</strong><span>trail crew leaders trained</span></li>
+      <li><strong>18</strong><span>villages on the route</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==========================================================
+     6. ABOUT — text + map or photo (save as images/map.jpg)
+     ========================================================== -->
+<section id="about">
+  <div class="wrap split">
+    <div>
+      <h2>A trail that connects people and places</h2>
+      <p>Since 2016 we have worked with local communities, land managers and hikers to open marked, maintained paths between villages, forests and mountain passes.</p>
+      <p>The trail is built by volunteers and supported by members. More sections open every year, and there is always something to do, from carrying tools to signing up for a guided trek.</p>
+      <a class="link btn" href="https://example.org/about">Read our story</a>
+    </div>
+    <div class="photo" role="img" aria-label="Map of the full trail route" style="--img:url(images/map.jpg)"></div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     7. JOIN US — four cards. Photos: images/hike.jpg, volunteer.jpg,
+        trek.jpg, support.jpg. Add or delete <article> blocks as needed.
+     ========================================================== -->
+<section id="join" class="join">
+  <div class="wrap">
+    <h2>Join us on the trail</h2>
+    <p>Pick the way that suits you. You can hike this weekend, volunteer this summer, or support the work from home.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="photo" role="img" aria-label="Hikers on a ridge" style="--img:url(images/hike.jpg)"></div>
+        <h3>Hike the trail</h3>
+        <p>Day hike, multi-day trek or full thru-hike: our guides and maps cover every open section.</p>
+        <a class="link" href="https://example.org/hike">Trail guides and maps</a>
+      </article>
+      <article class="card">
+        <div class="photo" role="img" aria-label="Volunteers building a path" style="--img:url(images/volunteer.jpg)"></div>
+        <h3>Volunteer</h3>
+        <p>Join a summer trail crew and learn new skills. No experience needed. Can't travel? Help from home.</p>
+        <a class="link" href="https://example.org/volunteer">See volunteer camps</a>
+      </article>
+      <article class="card">
+        <div class="photo" role="img" aria-label="Group trek in autumn" style="--img:url(images/trek.jpg)"></div>
+        <h3>Join a guided trek</h3>
+        <p>Small-group treks led by people who know the trail best. Your fee funds trail building.</p>
+        <a class="link" href="https://example.org/treks">2027 treks</a>
+      </article>
+      <article class="card">
+        <div class="photo" role="img" aria-label="Trail marker on a tree" style="--img:url(images/support.jpg)"></div>
+        <h3>Become a member</h3>
+        <p>Monthly and annual gifts pay for tools, training and trail maintenance.</p>
+        <a class="link" href="https://example.org/donate">Support the trail</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     8. NEWSLETTER — set the form action to your provider
+        (Mailchimp, Buttondown, Formspree, etc.)
+     ========================================================== -->
+<section class="signup" id="newsletter">
+  <div class="wrap">
+    <h2>Get trail news by email</h2>
+    <p>New sections, treks and volunteer dates, a few times a year. Unsubscribe any time.</p>
+    <form action="https://example.org/subscribe" method="post">
+      <label for="email" hidden>Email address</label>
+      <input id="email" name="email" type="email" placeholder="you@example.com" required>
+      <button class="btn" type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- ==========================================================
+     9. BLOG — copy an <article class="post"> block for each post
+     ========================================================== -->
+<section id="news">
+  <div class="wrap">
+    <h2>Latest from the trail</h2>
+    <div class="posts">
+      <article class="post">
+        <div class="photo" role="img" aria-label="" style="--img:url(images/post1.jpg)"></div>
+        <time datetime="2026-09-30">September 30, 2026</time>
+        <h3><a href="https://example.org/blog/first-post">A new section opens above the valley</a></h3>
+        <p>Twelve kilometres of new path, built by four crews over two summers, are now marked and ready to walk.</p>
+      </article>
+      <article class="post">
+        <div class="photo" role="img" aria-label="" style="--img:url(images/post2.jpg)"></div>
+        <time datetime="2026-06-12">June 12, 2026</time>
+        <h3><a href="https://example.org/blog/second-post">Why I volunteer: a crew leader's story</a></h3>
+        <p>He came for one camp and has returned every year since. Here is what keeps him coming back.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ==========================================================
+     10. FOOTER — contact details, links, social
+     ========================================================== -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>Middle Atlas Outdoor Association</h3>
+        <p>Registered non-profit. Building a trail open to everyone.</p>
+        <p>info@example.org<br>123 Main Street, Your Town, Country</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="https://example.org/about">About</a></li>
+          <li><a href="https://example.org/hike">Hike</a></li>
+          <li><a href="https://example.org/volunteer">Volunteer</a></li>
+          <li><a href="https://example.org/blog">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Follow</h3>
+        <ul>
+          <li><a href="https://facebook.com/">Facebook</a></li>
+          <li><a href="https://instagram.com/">Instagram</a></li>
+          <li><a href="https://youtube.com/">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <small>&copy; 2026 Middle Atlas Outdoor Association</small>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const btn = document.querySelector('.menu-toggle'), nav = document.getElementById('menu');
+  btn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open'); btn.setAttribute('aria-expanded', false);
+  }));
+</script>
+</body>
+</html>
