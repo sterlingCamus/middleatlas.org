@@ -1,1 +1,1 @@
-# sterlingCamus.github.io
+# Middle Atlas Outdoor Association
