@@ -45,8 +45,7 @@ section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
 /* ---------- Header / navigation ---------- */
 header { position: sticky; top: 0; z-index: 10; background: var(--navy); color: #fff; }
 header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 4rem; gap: 1rem; }
-.logo { display: flex; align-items: center; gap: .7rem; font: 400 1.7rem/1 "Belwe Condensed", var(--font-head); letter-spacing: .02em; text-decoration: none; }
-.logo svg { flex: none; } /* simple mark inspired by the logo; replace the <svg> with <img src="images/logo.png" height="40" alt=""> when you have a clean logo file */
+.logo { display: flex; align-items: center; gap: .8rem; text-decoration: none; }
 nav ul { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; align-items: center; }
 nav a { text-decoration: none; font: 500 1rem var(--font-head); }
 nav a:hover { color: var(--orange); }
@@ -199,3 +198,16 @@ nav a[aria-current="page"] { color: var(--orange); }
 #lightbox p { margin: .8rem auto 0; }
 #lightbox .close { display: block; margin: 0 0 .8rem auto; background: var(--orange); color: var(--navy); border: 0; border-radius: 4px; padding: .4em 1em; font: 700 1rem var(--font-head); cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .shot .photo { transition: none; } }
+
+/* ---------- Header logo: emblem + two-line name ---------- */
+.logo img { flex: none; width: auto; height: 44px; }
+.logo-text { display: block; }
+.logo-text .t1 { display: block; font: 400 2.1rem/1 "Belwe Condensed", var(--font-head); letter-spacing: .04em; text-transform: uppercase; }
+.logo-text .t2 { display: block; margin-top: .35rem; font: 600 .74rem/1 var(--font-head); letter-spacing: .26em; text-transform: uppercase; color: var(--orange); }
+@media (max-width: 520px) {
+  .logo { gap: .5rem; }
+  .logo img { height: 34px; }
+  .logo-text .t1 { font-size: 1.45rem; }
+  .logo-text .t2 { font-size: .56rem; letter-spacing: .2em; }
+  header .wrap { padding-block: .6rem; }
+}
